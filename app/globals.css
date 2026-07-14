@@ -1,0 +1,1373 @@
+/* Code255 overrides on top of the Mortar theme (assets/css/style.css). */
+
+/* ---- Brand palette ------------------------------------------------------
+   Code255 is purple (see business card / logo). We override the theme's
+   colour variables — including its green accent (--primary-color4) — so
+   every button, link, highlight and accent uses the Code255 palette.
+   Set on `body` so it wins regardless of stylesheet load order. */
+:root,
+body.digital-agency {
+  --primary-color1: #6c2bd9;
+  --primary-color1-opc: 108, 43, 217;
+  --primary-color2: #9d4edd;
+  --primary-color2-opc: 157, 78, 221;
+  --primary-color3: #6c2bd9;
+  --primary-color3-opc: 108, 43, 217;
+  --primary-color4: #b07bf5;
+  --primary-color4-opc: 176, 123, 245;
+
+  /* Code255 named tokens for our own components. */
+  --c255-purple: #6c2bd9;
+  --c255-purple-deep: #3a1170;
+  --c255-violet: #9d4edd;
+  --c255-lilac: #b07bf5;
+  --c255-ink: #17082e;
+}
+
+/* Recolour the green "highlighter" behind hero words to brand lilac. */
+.home3-banner-section .banner-content-wrap .banner-content h1 span {
+  background-image: url(/assets/img/home3/banner-text-bg.png),
+    linear-gradient(180deg, #d6bef7 0%, #c8a8f4 100%) !important;
+}
+
+/* Recolour theme accent cards (blue/green baked-in) to the brand palette. */
+.home3-about-section .about-feature-card.two {
+  background-color: var(--c255-purple, #6c2bd9) !important;
+}
+.home3-process-section .process-wrapper .process-card2 {
+  background-image: none !important;
+  background-color: var(--c255-purple, #6c2bd9) !important;
+}
+.home3-process-section .process-wrapper .process-card2.two {
+  background-image: none !important;
+  background-color: var(--c255-lilac, #b07bf5) !important;
+}
+.home3-process-section .process-wrapper .process-card2.three {
+  background-image: none !important;
+  background-color: var(--c255-violet, #9d4edd) !important;
+}
+
+/* Hero breathing room. */
+.home3-banner-section .banner-content-wrap .banner-content p {
+  max-width: 540px;
+  line-height: 1.75;
+  margin-top: 6px;
+}
+.home3-banner-section .banner-content-wrap .banner-content .btn-and-counter-area {
+  margin-top: 48px;
+}
+.home3-banner-section .banner-content-wrap .banner-content h1 {
+  margin-bottom: 26px;
+}
+
+/* Hero media: the theme's scroll-expand video-wrapper, using our brand gradient
+   instead of a stock video so the "expand on scroll" effect still works. */
+.home3-banner-section .home3-video-wrapper .video-area .c255-visual {
+  width: 100%;
+  height: 100%;
+  min-height: 328px;
+  border-radius: 20px;
+  aspect-ratio: auto;
+  direction: ltr;
+}
+body.dark .home3-banner-section .home3-video-wrapper .video-area .banner-vector {
+  filter: invert(1) brightness(2);
+  opacity: 0.5;
+}
+
+/* Code255 brand logo (real SVG). */
+.c255-logo {
+  height: 42px;
+  width: auto;
+  display: inline-block;
+}
+.footer-logo {
+  height: 52px;
+}
+@media (max-width: 991px) {
+  .c255-logo {
+    height: 36px;
+  }
+}
+
+/* Text logo fallback (kept for service-card numbers etc.). */
+.brand-logo-text {
+  font-family: var(--font-dmsans), "DM Sans", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0c0e2c;
+  display: inline-block;
+}
+.brand-logo-text span {
+  color: var(--primary-color3, #5956e9);
+}
+body.dark .brand-logo-text {
+  color: #fff;
+}
+
+/* Logo swap between light/dark themes. */
+.company-logo .logo-light {
+  display: none;
+}
+body.dark .company-logo .logo-dark {
+  display: none;
+}
+body.dark .company-logo .logo-light {
+  display: inline-block;
+}
+/* Mobile menu logo swap. */
+.mobile-logo-wrap .dark {
+  display: none;
+}
+body.dark .mobile-logo-wrap .light {
+  display: none;
+}
+body.dark .mobile-logo-wrap .dark {
+  display: inline-block;
+}
+
+/* Keep long section content readable inside the App Router <main> wrapper. */
+main {
+  display: block;
+}
+
+/* Simple, on-brand fallback tile used where the theme expected a photo we
+   don't have yet (portfolio / product cards). */
+.c255-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(157, 78, 221, 0.95), rgba(157, 78, 221, 0) 55%),
+    radial-gradient(130% 130% at 100% 100%, rgba(108, 43, 217, 0.9), rgba(108, 43, 217, 0) 55%),
+    var(--c255-ink, #17082e);
+  color: #fff;
+}
+.c255-visual span {
+  font-family: var(--font-dmsans), "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  padding: 0 20px;
+  text-align: center;
+}
+.c255-visual.tall {
+  aspect-ratio: 3 / 4;
+}
+
+/* Feature / reason cards (used on Home "Why Code255" and About/Services). */
+.c255-feature {
+  height: 100%;
+  padding: 34px 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(12, 14, 44, 0.1);
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.c255-feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(12, 14, 44, 0.1);
+  border-color: rgba(89, 86, 233, 0.4);
+}
+.c255-feature .c255-ic {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+  background: var(--primary-color3, #5956e9);
+  margin-bottom: 22px;
+}
+.c255-feature h4 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.c255-feature p {
+  margin: 0;
+}
+body.dark .c255-feature {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body.dark .c255-feature:hover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Product cards (SKANI, 255 Virtual Tours). */
+.c255-product {
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(12, 14, 44, 0.1);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.c255-product .c255-visual {
+  border-radius: 0;
+  aspect-ratio: 16 / 8;
+}
+.c255-product .c255-product-body {
+  padding: 34px 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.c255-product .eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--primary-color3, #5956e9);
+  margin-bottom: 14px;
+  display: block;
+}
+.c255-product h3 {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+.c255-product ul {
+  margin: 18px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.c255-product ul li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+}
+.c255-product ul li::before {
+  content: "\2192";
+  position: absolute;
+  left: 0;
+  color: var(--primary-color3, #5956e9);
+  font-weight: 700;
+}
+.c255-product .btn-wrap {
+  margin-top: auto;
+}
+body.dark .c255-product {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Self-contained capabilities marquee (the theme's .marquee expects <img>). */
+.c255-marquee {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.c255-marquee__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: c255-scroll 34s linear infinite;
+}
+.c255-marquee:hover .c255-marquee__track {
+  animation-play-state: paused;
+}
+.c255-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+  padding: 0 17px;
+  white-space: nowrap;
+  font-family: var(--font-dmsans), "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2.6vw, 32px);
+  line-height: 1;
+  color: #0c0e2c;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.c255-marquee__item:hover {
+  color: var(--primary-color3, #5956e9);
+}
+.c255-marquee__item .star {
+  color: var(--primary-color3, #5956e9);
+  font-size: 0.7em;
+}
+body.dark .c255-marquee__item {
+  color: #fff;
+}
+@keyframes c255-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c255-marquee__track {
+    animation: none;
+  }
+}
+
+/* Testimonial author initials avatar (no client photos yet). */
+.c255-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-dmsans), "DM Sans", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary-color3, #5956e9), #8f5cff);
+}
+
+/* Project tag row. */
+.c255-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Mega-menu icon + industries list (Solutions dropdown). */
+.c255-menu-ic {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  border-radius: 7px;
+  font-size: 15px;
+  background: rgba(108, 43, 217, 0.12);
+  color: var(--c255-purple, #6c2bd9);
+}
+.c255-menu-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.c255-menu-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.c255-menu-outline-btn svg {
+  transition: transform 0.25s ease;
+}
+.c255-menu-outline-btn:hover {
+  background: var(--c255-purple, #6c2bd9);
+  border-color: var(--c255-purple, #6c2bd9);
+  color: #fff;
+}
+.c255-menu-outline-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+.c255-menu-industries {
+  margin-top: 26px;
+}
+.c255-menu-industries h6 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  opacity: 0.85;
+}
+.c255-menu-industries ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.c255-menu-industries ul li a {
+  display: inline-block;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.c255-menu-industries ul li a:hover {
+  background: var(--c255-purple, #6c2bd9);
+  border-color: var(--c255-purple, #6c2bd9);
+  color: #fff;
+}
+
+/* Creative "Our Work" portfolio cards with hover overlay. */
+.c255-work-card {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  aspect-ratio: 16 / 11;
+}
+.c255-work-media,
+.c255-work-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.c255-work-card:hover .c255-work-media img {
+  transform: scale(1.06);
+}
+.c255-work-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  background: linear-gradient(to top, rgba(23, 8, 46, 0.9) 0%, rgba(23, 8, 46, 0.35) 45%, rgba(23, 8, 46, 0) 75%);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.c255-work-card:hover .c255-work-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+.c255-work-cat {
+  color: var(--c255-lilac, #b07bf5);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.c255-work-overlay h3 {
+  color: #fff;
+  font-size: 26px;
+  margin: 0;
+}
+.c255-work-arrow {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--c255-purple, #6c2bd9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c255-work-arrow svg path {
+  stroke: #fff;
+  fill: none;
+}
+
+/* FAQ accordion (native details/summary). */
+.c255-faq {
+  border: 1px solid rgba(12, 14, 44, 0.1);
+  border-radius: 14px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+body.dark .c255-faq {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.c255-faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 22px 26px;
+  font-family: var(--font-dmsans), sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.c255-faq summary::-webkit-details-marker {
+  display: none;
+}
+.c255-faq-icon {
+  position: relative;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+}
+.c255-faq-icon::before,
+.c255-faq-icon::after {
+  content: "";
+  position: absolute;
+  background: var(--c255-purple, #6c2bd9);
+  transition: transform 0.25s ease;
+}
+.c255-faq-icon::before {
+  top: 10px;
+  left: 0;
+  width: 22px;
+  height: 2px;
+}
+.c255-faq-icon::after {
+  top: 0;
+  left: 10px;
+  width: 2px;
+  height: 22px;
+}
+.c255-faq[open] .c255-faq-icon::after {
+  transform: scaleY(0);
+}
+.c255-faq-body {
+  padding: 0 26px 24px;
+}
+.c255-faq-body p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* Team values rows. */
+.c255-value-row {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(12, 14, 44, 0.08);
+}
+body.dark .c255-value-row {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.c255-value-row h5 {
+  margin-bottom: 4px;
+}
+.c255-value-row p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Careers role rows. */
+.c255-role-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 26px 30px;
+  border: 1px solid rgba(12, 14, 44, 0.1);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.c255-role-row:hover {
+  border-color: rgba(108, 43, 217, 0.4);
+  box-shadow: 0 18px 44px rgba(12, 14, 44, 0.08);
+}
+body.dark .c255-role-row {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.c255-role-row h4 {
+  margin-bottom: 4px;
+}
+.c255-role-row p {
+  margin: 0 0 8px;
+  opacity: 0.8;
+}
+.c255-role-type {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c255-purple, #6c2bd9);
+}
+
+/* Insight (blog) cards. */
+.c255-insight-card {
+  height: 100%;
+  border: 1px solid rgba(12, 14, 44, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.c255-insight-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(12, 14, 44, 0.1);
+}
+body.dark .c255-insight-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.c255-insight-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.c255-insight-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.c255-insight-card:hover .c255-insight-img img {
+  transform: scale(1.06);
+}
+.c255-insight-cat {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--c255-purple, #6c2bd9);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 30px;
+}
+.c255-insight-body {
+  padding: 26px 26px 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.c255-insight-date {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+.c255-insight-body h3 {
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+.c255-insight-body .primary-btn3 {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Fix dropdown/mega-menu hover: the panel sits ~13px below the nav link, leaving
+   a dead zone that collapses the menu mid-move. A transparent bridge under each
+   parent link keeps :hover continuous from the link to the panel. */
+@media (min-width: 992px) {
+  .header-area.style-3 .main-menu .menu-list > li.menu-item-has-children > a {
+    position: relative;
+  }
+  .header-area.style-3 .main-menu .menu-list > li.menu-item-has-children > a::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    right: -14px;
+    top: 100%;
+    height: 24px;
+    background: transparent;
+  }
+}
+
+/* Make the mega-menus compact (~50vh). The theme leaves the Resources blog
+   images unconstrained (~364px tall) and uses 70px vertical padding. */
+@media (min-width: 992px) {
+  .header-area.style-3 .main-menu > ul > li .mega-menu2 {
+    padding-top: 36px !important;
+    padding-bottom: 36px !important;
+  }
+  .header-area.style-3 .main-menu > ul > li .mega-menu2 .menu-blog-card .blog-img {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .header-area.style-3 .main-menu > ul > li .mega-menu2 .menu-blog-card .blog-img img {
+    height: 160px !important;
+    width: 100%;
+    object-fit: cover !important;
+  }
+  .header-area.style-3 .main-menu > ul > li .mega-menu2 .menu-blog-card .blog-content h5 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .header-area.style-3 .main-menu > ul > li .mega-menu2.two .menu-row .menu-single-item ul li {
+    margin-bottom: 16px !important;
+  }
+  .header-area.style-3 .main-menu > ul > li .mega-menu2.two .menu-row .menu-single-item ul li:last-child {
+    margin-bottom: 0 !important;
+  }
+  /* Nudge the "Innovative Case" column down to the top of the article images
+     (the image sits a fixed ~68px below its card top). */
+  .header-area.style-3 .main-menu > ul > li .mega-menu2.two .container > .row > .col-lg-4 {
+    margin-top: 68px;
+  }
+}
+
+/* Sub-menu emoji + "view all" row (Industries / Products dropdowns). */
+.c255-menu-emoji {
+  display: inline-block;
+  width: 22px;
+  margin-right: 4px;
+  font-size: 15px;
+}
+.sub-menu .c255-submenu-all {
+  color: var(--c255-purple, #6c2bd9) !important;
+  font-weight: 700;
+}
+
+/* Service-detail "Why Choose Us" cards — recolour the theme's yellow/blue/green
+   pastels to Code255 purple tints (design stays, palette becomes ours). */
+.details-content-wrap .single-service.two,
+.details-content-wrap .single-service.two:hover {
+  background-color: #ece0fb !important;
+  border-color: #ece0fb !important;
+}
+.details-content-wrap .single-service.three,
+.details-content-wrap .single-service.three:hover {
+  background-color: #ddd0f7 !important;
+  border-color: #ddd0f7 !important;
+}
+.details-content-wrap .single-service.four,
+.details-content-wrap .single-service.four:hover {
+  background-color: #e4d3fb !important;
+  border-color: #e4d3fb !important;
+}
+
+/* Contact map. */
+.c255-map {
+  border-radius: 20px;
+  overflow: hidden;
+  line-height: 0;
+  border: 1px solid rgba(12, 14, 44, 0.1);
+}
+.c255-map iframe {
+  display: block;
+  width: 100%;
+}
+body.dark .c255-map {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+body.dark .c255-map iframe {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* Service-detail sidebar nav. */
+.c255-service-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.c255-service-nav li {
+  border-bottom: 1px solid rgba(12, 14, 44, 0.08);
+}
+body.dark .c255-service-nav li {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.c255-service-nav li:last-child {
+  border-bottom: none;
+}
+.c255-service-nav li a {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 11px 0;
+  font-weight: 500;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.c255-service-nav li a span {
+  color: var(--primary-color3, #5956e9);
+}
+.c255-service-nav li a:hover,
+.c255-service-nav li.active > a {
+  color: var(--primary-color3, #5956e9);
+  padding-left: 6px;
+}
+
+/* Small CTA card used on detail pages. */
+.c255-cta-card {
+  background: linear-gradient(135deg, rgba(108, 43, 217, 0.14), rgba(176, 123, 245, 0.1)) !important;
+  border-color: rgba(108, 43, 217, 0.3) !important;
+}
+
+/* Generic content list used on inner pages. */
+.c255-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.c255-check-list li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 12px;
+}
+.c255-check-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--primary-color3, #5956e9);
+  font-weight: 700;
+}
+
+/* =========================================================================
+   /services — "A Multidisciplinary Approach"
+   Adapts the it-consulting (home5) "We Provide Smart Solution" section:
+   sticky-stacking service cards, recoloured to the Code255 purple palette
+   and made to cycle (nth-child 4n+k) so any number of services works, plus
+   theme-independent text/button colours so the light cards stay readable in
+   both light and dark mode.
+   ========================================================================= */
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+1) {
+  background-color: #EFE7FB;
+  top: 100px;
+}
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+2) {
+  background-color: #E8E2F8;
+  top: 100px;
+}
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+3) {
+  background-color: #F1EAFD;
+  top: 100px;
+}
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+4) {
+  background-color: #E6E0F6;
+  top: 100px;
+}
+/* image blob-mask cycle (assets present for bg1–4) */
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+1) .service-img {
+  -webkit-mask-image: url(/assets/img/home5/service-img-bg1.png);
+          mask-image: url(/assets/img/home5/service-img-bg1.png);
+}
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+2) .service-img {
+  -webkit-mask-image: url(/assets/img/home5/service-img-bg2.png);
+          mask-image: url(/assets/img/home5/service-img-bg2.png);
+}
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+3) .service-img {
+  -webkit-mask-image: url(/assets/img/home5/service-img-bg3.png);
+          mask-image: url(/assets/img/home5/service-img-bg3.png);
+}
+.home5-service-section.c255-solutions .service-wrapper .single-service:nth-child(4n+4) .service-img {
+  -webkit-mask-image: url(/assets/img/home5/service-img-bg4.png);
+          mask-image: url(/assets/img/home5/service-img-bg4.png);
+}
+/* readable text + purple checks + purple button, independent of theme vars */
+.home5-service-section.c255-solutions .single-service .service-content h2,
+.home5-service-section.c255-solutions .single-service .service-content ul li {
+  color: #17082e !important;
+}
+.home5-service-section.c255-solutions .single-service .service-content ul li svg {
+  fill: #6c2bd9 !important;
+}
+.home5-service-section.c255-solutions .single-service .service-content .primary-btn5 {
+  background-color: #fff;
+  color: #17082e;
+}
+.home5-service-section.c255-solutions .single-service .service-content .primary-btn5 svg {
+  stroke: #17082e;
+}
+.home5-service-section.c255-solutions .single-service .service-content .primary-btn5::after {
+  background-color: #6c2bd9;
+}
+.home5-service-section.c255-solutions .single-service .service-content .primary-btn5:hover {
+  color: #fff;
+}
+.home5-service-section.c255-solutions .single-service .service-content .primary-btn5:hover svg {
+  stroke: #fff;
+}
+/* the light stroke vector reads better as a soft purple on the tinted cards */
+.home5-service-section.c255-solutions .service-wrapper .single-service .vector {
+  stroke: rgba(108, 43, 217, 0.18);
+}
+
+/* /services banner — recolour the theme's teal counter card to brand purple
+   (the .two card already picks up the lilac accent var). */
+.service-page-banner-section .banner-img-wrap .counter-wrap .counter-area {
+  background-color: var(--c255-purple, #6c2bd9) !important;
+}
+
+/* FAQ page banner — recolour the theme's mint-green "two" banner to a light
+   lilac tint (dark mode already uses a neutral grey, so leave that). */
+.industries-page-banner.two .banner-content-wrap {
+  background-color: #ECE3FB !important;
+}
+.industries-page-banner.two .banner-content-wrap .vector {
+  stroke: #D7C6F4 !important;
+}
+/* keep dark mode's neutral banner (our light override uses !important). */
+body.dark .industries-page-banner.two .banner-content-wrap {
+  background-color: #1c1c1c !important;
+}
+body.dark .industries-page-banner.two .banner-content-wrap .vector {
+  stroke: #2f2f2f !important;
+}
+
+/* About page — recolour the home1 process section's cream panel to light lilac
+   (used for the "Simplify. Innovate. Transform. Grow." step slider). */
+.home1-process-section .process-wrapper {
+  background-image: url(/assets/img/home1/home1-process-bg.png),
+    linear-gradient(180deg, #F3EEFC 0%, #F3EEFC 100%) !important;
+}
+body.dark .home1-process-section .process-wrapper {
+  background-image: linear-gradient(180deg, #1c1c1c 0%, #1c1c1c 100%) !important;
+}
+
+/* About — Core Values: the theme's home1 "Challenge We Tackle" layout tucks a
+   single row of 4 cards under the dark banner (margin-top:-40px) and leaves cards
+   unequal height. With 6 value cards that overlap looks broken, so separate the
+   banner cleanly and equalise card heights into a tidy 3x2 grid. */
+.home1-feature-section .feature-banner-area {
+  padding-bottom: 80px !important;
+}
+.home1-feature-section .feature-card-area {
+  margin-top: 44px !important;
+}
+.home1-feature-section .feature-card-area .feature-card {
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.home1-feature-section .feature-card-area .feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(12, 14, 44, 0.1);
+}
+
+/* About page (about.html sections) — recolour the theme's tan/gold accent shapes
+   to brand lilac so the new sections stay on-palette. */
+.about-page-feature-section .section-title2 .shape-and-title-area svg path {
+  fill: var(--c255-lilac, #b07bf5) !important;
+}
+.about-page-feature-section .section-title2 .shape-and-title-area svg path:last-child {
+  fill: var(--title-color) !important;
+}
+.about-page-gallery-section .gallery-img-wrap .vector svg path,
+.about-page-gallery-section .gallery-img-wrap .vector svg circle {
+  fill: var(--c255-lilac, #b07bf5) !important;
+}
+
+/* Gallery title decoration is a small multicolour (incl. green) gif — hide it
+   to keep the section strictly on the purple palette. */
+.about-page-gallery-section .section-title-wrap img {
+  display: none;
+}
+
+/* About banner slider — the swiper shows 6 slides per view; we fill it with 4
+   photos + 2 on-brand geometric shape slides (theme uses yellow/blue/green/orange
+   shapes — ours are lilac). Centre the shapes against the taller photos. */
+.about-page-banner-slider .swiper-wrapper {
+  align-items: center;
+}
+.about-page-banner-slider .swiper-slide .banner-shape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.about-page-banner-slider .swiper-slide .banner-shape svg {
+  width: 100%;
+  height: auto;
+  max-width: 190px;
+}
+
+/* Scroll-text marquee bars (home + about) — the theme layers an indigo #5956E9
+   gradient under a lighter blue wave png. Drop the wave image and use a single
+   solid Code255 brand purple. */
+.home3-scroll-text-area {
+  background-image: none !important;
+  background-color: #6c2bd9 !important;
+}
+
+/* Team page counter cards — theme uses blue/yellow/green; recolour to purple tints. */
+.team-page-counter-area .single-counter {
+  background-color: #EAE2FB !important;
+}
+.team-page-counter-area .single-counter.two {
+  background-color: #E1D8F5 !important;
+}
+.team-page-counter-area .single-counter.three {
+  background-color: #F1EBFD !important;
+}
+
+/* Team page "Candid Frame" gallery — deep purple background (client-chosen
+   #1F0A2A) instead of the theme's near-black, and the tan accent triangle → lilac. */
+.team-page-gallery-section {
+  background-color: #1F0A2A !important;
+}
+.team-page-gallery-section svg path {
+  fill: var(--c255-lilac, #b07bf5) !important;
+}
+.team-page-gallery-section svg path:last-child {
+  fill: #fff !important;
+}
+
+/* Contact page location cards — theme uses green/blue/grey; recolour to three
+   shades of the Code255 purple palette. */
+.contact-page-top .single-contact {
+  background-color: #D7C6F5 !important;
+}
+.contact-page-top .single-contact.two {
+  background-color: #E7DFFA !important;
+}
+.contact-page-top .single-contact.three {
+  background-color: #EDE7F6 !important;
+}
+
+/* =========================================================================
+   /products — device mockups (SKANI phone + 255 Virtual-Tours viewer) and the
+   deep-purple ecosystem band. Illustrative UIs in the Code255 palette; see the
+   live examples linked on the page (skani.space / 255virtualtours.skani.space).
+   ========================================================================= */
+
+/* ---- SKANI phone mockup ---- */
+.c255-phone {
+  max-width: 330px;
+  margin: 0 auto;
+  background: #0e0a16;
+  border: 9px solid #241a34;
+  border-radius: 44px;
+  padding: 26px 18px 20px;
+  box-shadow: 0 40px 90px rgba(31, 10, 42, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+.c255-phone__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.c255-phone__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--c255-violet, #9d4edd), var(--c255-purple, #6c2bd9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+.c255-phone__head h6 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+.c255-phone__head span {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c255-lilac, #b07bf5);
+}
+.c255-phone__gear {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #1a1326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c255-lilac, #b07bf5);
+}
+.c255-phone__badge {
+  display: inline-block;
+  margin: 18px 0 12px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--c255-lilac, #b07bf5);
+  background: rgba(157, 78, 221, 0.12);
+  border: 1px solid rgba(157, 78, 221, 0.3);
+}
+.c255-phone__title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 0 0 8px;
+  color: #fff;
+}
+.c255-phone__title b {
+  color: var(--c255-lilac, #b07bf5);
+}
+.c255-phone__sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 18px;
+}
+.c255-phone__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.c255-phone__tile {
+  border-radius: 18px;
+  padding: 20px 14px;
+  text-align: center;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #17111f;
+}
+.c255-phone__tile svg {
+  width: 24px;
+  height: 24px;
+}
+.c255-phone__tile strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: inherit;
+}
+.c255-phone__tile em {
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.c255-phone__tile.is-primary {
+  background: linear-gradient(135deg, var(--c255-violet, #9d4edd), var(--c255-purple, #6c2bd9));
+  color: #fff;
+}
+.c255-phone__tile.is-light {
+  background: #fff;
+  color: #17082e;
+}
+.c255-phone__bar {
+  margin-top: 12px;
+  border-radius: 20px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #17111f;
+}
+.c255-phone__bar.is-primary {
+  background: linear-gradient(135deg, var(--c255-violet, #9d4edd), var(--c255-purple, #6c2bd9));
+}
+.c255-phone__bar strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+}
+.c255-phone__bar span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 3px;
+}
+.c255-phone__dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+.c255-phone__bar.is-primary .c255-phone__dot {
+  background: #0e0a16;
+  color: var(--c255-lilac, #b07bf5);
+}
+.c255-phone__foot {
+  text-align: center;
+  margin: 18px 0 0;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---- 255 Virtual Tours viewer mockup ---- */
+.c255-tour {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #0e0a16;
+  box-shadow: 0 40px 90px rgba(31, 10, 42, 0.4);
+  color: #fff;
+}
+.c255-tour__bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  background: #1F0A2A;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.c255-tour__bar .vr {
+  color: var(--c255-lilac, #b07bf5);
+  display: flex;
+}
+.c255-tour__bar h6 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+.c255-tour__bar .ctrls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+}
+.c255-tour__scene {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.c255-tour__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(31, 10, 42, 0.15), rgba(31, 10, 42, 0.75));
+}
+.c255-tour__social {
+  position: absolute;
+  top: 74px;
+  left: 16px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.c255-tour__social a {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--c255-purple, #6c2bd9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.c255-tour__hotspot {
+  position: absolute;
+  z-index: 2;
+  width: 54px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 6px rgba(157, 78, 221, 0.25);
+  transform: perspective(60px) rotateX(45deg);
+}
+.c255-tour__thumbs {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.c255-tour__thumbs span {
+  width: 52px;
+  height: 38px;
+  border-radius: 7px;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+.c255-tour__thumbs span.is-active {
+  border-color: var(--c255-lilac, #b07bf5);
+}
+.c255-tour__powered {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  z-index: 2;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- Deep-purple "one ecosystem" band ---- */
+.c255-eco {
+  background: #1F0A2A;
+  border-radius: 26px;
+  padding: 70px 20px;
+  color: #fff;
+}
+.c255-eco .section-title h2,
+.c255-eco .section-title span {
+  color: #fff;
+}
+.c255-eco-card {
+  height: 100%;
+  border-radius: 20px;
+  padding: 34px 30px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.c255-eco-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(176, 123, 245, 0.5);
+}
+.c255-eco-card .eyebrow {
+  color: var(--c255-lilac, #b07bf5);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.c255-eco-card h3 {
+  color: #fff;
+  font-size: 24px;
+  margin: 10px 0 12px;
+}
+.c255-eco-card p {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 20px;
+}
+
+/* Homepage "Latest Insights" (home5 blog-card3) — equalise card heights so the
+   Read-More bars align even when titles wrap to different line counts. */
+.home5-blog-section .blog-card3 {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.home5-blog-section .blog-card3 .blog-content-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.home5-blog-section .blog-card3 .blog-content-wrap .read-more-btn {
+  margin-top: auto;
+}
+
+/* Homepage "Latest Insights" — force all blog-card3 images to the same aspect
+   ratio (object-fit cover) so cards line up regardless of source photo shape. */
+.home5-blog-section .blog-card3 .blog-img img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  min-height: 0;
+  object-fit: cover;
+}
